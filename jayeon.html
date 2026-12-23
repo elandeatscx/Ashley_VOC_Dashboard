@@ -229,12 +229,12 @@ function validDoc(d){return d&&Number.isInteger(d.y)&&d.y>2000&&d.y<2100&&Number
 function rebuild(){
   STORES=new Map(DATA.stores.map(s=>[s.k,{...s}]));
   SNAPS=DATA.snaps.filter(validDoc).map(d=>({...d,id:`${d.y}-${String(d.m).padStart(2,'0')}-W${d.w}`})).sort((a,b)=>a.y-b.y||a.m-b.m||a.w-b.w);
-  CELLS=[...new Set([...STORES.values()].map(s=>s.cell))].sort();
+  CELLS=[...new Set([...STORES.values()].map(s=>s.cell))].sort((a,b)=>(noCell(a)-noCell(b))||a.localeCompare(b));
   HM=[...STORES.values()].some(s=>s.mgr);$('#fQ').placeholder=HM?'매장명, 점장, 매장코드':'매장명, 매장코드';
   const opts='<option value="">전체 셀</option>'+CELLS.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
   for(const id of ['#fCell','#mCell']){const el=$(id),v=el.value;el.innerHTML=opts;el.value=CELLS.includes(v)?v:''}
 }
-const order=(a,b)=>String(a.cell).localeCompare(String(b.cell))||a.no-b.no;
+const noCell=c=>!c||c==='-',order=(a,b)=>(noCell(a.cell)-noCell(b.cell))||String(a.cell).localeCompare(String(b.cell))||a.no-b.no;
 const byId=id=>SNAPS.find(s=>s.id===id);
 const prevWeek=s=>SNAPS.find(x=>x.y===s.y&&x.m===s.m&&x.w===s.w-1)||null;
 const lastOf=(y,m)=>SNAPS.filter(s=>s.y===y&&s.m===m).sort((a,b)=>b.w-a.w)[0]||null;
@@ -459,7 +459,7 @@ function renderStores(){
   if(F.risk)rs=rs.filter(isRisk);
   if(F.q)rs=rs.filter(x=>(x.st.name+' '+x.st.mgr+' '+x.st.k).toLowerCase().includes(F.q));
   const v=(x,k)=>k==='cell'?x.st.cell:k==='code'?x.st.k:k==='name'?x.st.name:k==='r'?(x.r??99):k==='c'?x.c:x.t[+k.slice(1)];
-  rs.sort((a,b)=>{const x=v(a,F.sk),y=v(b,F.sk);const d=typeof x==='string'?x.localeCompare(y,'ko'):x-y;return d*F.sd||(F.sk==='c'?(a.r??99)-(b.r??99):0)||order(a.st,b.st)});
+  rs.sort((a,b)=>{const x=v(a,F.sk),y=v(b,F.sk);const nc=noCell(a.st.cell)-noCell(b.st.cell);if(nc)return nc;const d=typeof x==='string'?x.localeCompare(y,'ko'):x-y;return d*F.sd||(F.sk==='c'?(a.r??99)-(b.r??99):0)||order(a.st,b.st)});
   $('#stB').innerHTML=rs.length?rs.map(x=>{const pv=pm&&pm[x.st.k],sg=sigOf(x.c);
     const rTd=x.r==null?'<td class="mu">–</td>':`<td class="${isLo(x)?'bad':''}" title="${CMP}"><div class="vv">${x.r.toFixed(2)}</div>${pv&&pv[0]!=null?arw(Math.round((x.r-pv[0])*100)/100,2,true):''}</td>`;
     return `<tr><td>${esc(x.st.cell)}</td><td class="mu">${esc(x.st.k)}</td><th scope="row" class="stick">${esc(x.st.name)}</th>${HM?`<td class="mu">${esc(x.st.mgr)}</td>`:''}${rTd}<td title="${CMP}"><div class="vv">${x.c}</div>${pv?arw(x.c-pv[1],0,false):''}</td><td><span class="sg ${SIGC[sg]}">${sg}</span></td>${typeTds(x.t,STB,x.st.name)}</tr>`}).join(''):`<tr><td colspan="20" class="mu" style="padding:28px">해당 매장 없음</td></tr>`;
