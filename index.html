@@ -23,6 +23,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--blue);o
 .h1{background:light-dark(#fde5e2,#3f2422);color:light-dark(#7a1f17,#f6d5d1)}.h2{background:light-dark(#f9c4bd,#5d2a25);color:light-dark(#7a1f17,#f6d5d1)}.h3{background:light-dark(#f29a8f,#86352d);color:light-dark(#5c140e,#fff)}.h4{background:light-dark(#d95a4e,#b84a3f);color:#fff}.h5{background:light-dark(#bf3a2f,#e46a5d);color:light-dark(#fff,#1a0805)}.g1{background:light-dark(#eef0f3,#2a2e35)}.g2b{background:light-dark(#d9dde3,#3a404a)}.g3{background:light-dark(#b9c0ca,#566070)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none;background:var(--card)}.seg button{border:0;background:none;height:42px;min-width:46px;padding:0 14px;cursor:pointer;color:var(--sub);font-weight:600}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--nvs);color:var(--nv)}
 .vb{display:flex;flex-direction:column;gap:14px;padding:6px 2px 2px}.vbr{display:grid;grid-template-columns:56px 1fr 46px 64px;align-items:center;gap:10px}.vbl{font-size:15px;font-weight:600}.vbt{height:22px;border-radius:6px;background:var(--soft);overflow:hidden}.vbt i{display:block;height:100%;background:var(--bar);border-radius:0 6px 6px 0}.vbr b{font-size:16px;text-align:right;font-variant-numeric:tabular-nums}.vbr em{font-style:normal;font-size:13px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}.vbs{font-size:13px;color:var(--sub);text-align:right}.vbe{color:var(--sub);font-size:14px;padding:30px 0;text-align:center}
+.tl{margin-top:16px;align-items:start}.card>h3.tlh{background:var(--navy);color:#fff;margin:-4px -4px 12px;padding:9px 12px;border-radius:10px;text-align:center;font-size:15px}.card>h3.tlh .pt{background:rgb(255 255 255/.18);color:#fff}.tlt{width:100%;border-collapse:collapse;font-size:15px}.tlt th{font-size:13px;font-weight:600;color:var(--sub);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.tlt td{padding:8px;border-bottom:1px solid var(--line)}.tlt .n{text-align:right;font-variant-numeric:tabular-nums}.tlt .rk{width:44px;color:var(--sub)}.tlt .hl{font-weight:800}.tlt .bad{color:var(--badt)}.tle{color:var(--sub);font-size:14px;padding:18px 4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -42,7 +43,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--blue);o
 </style>
 <header class="hd"><div class="wrap">
 <div><h1>애슐리 고객생소리 추적관리</h1><p id="upd"></p></div>
-<div class="hb"><span class="xs" aria-live="polite"></span><button type="button" class="up" id="upBtn" hidden>엑셀 올리기</button><button type="button" class="up" id="djBtn" hidden>data.js 받기</button><button type="button" class="xl" hidden>엑셀 다운로드</button></div>
+<div class="hb"><span class="xs" aria-live="polite"></span><button type="button" class="up" id="upBtn" hidden>엑셀 올리기</button><button type="button" class="up" id="cpBtn" hidden>data.js 복사</button><button type="button" class="up" id="djBtn" hidden>data.js 받기</button><button type="button" class="xl" hidden>엑셀 다운로드</button></div>
 </div></header>
 
 <style>
@@ -81,6 +82,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--blue);o
 <div class="col"><div class="card"><h3>클레임</h3><div class="two" id="kC"></div></div>
 <div class="card"><h3 id="dnT">클레임 유형 비율</h3><div class="dn"><svg id="dn" viewBox="0 0 160 160" role="img" aria-label="클레임 유형 비율 도넛 차트"></svg><ul id="dnL"></ul></div></div></div>
 </div>
+<div class="kp tl"><div class="card"><h3 class="tlh" id="trT">고객 평점 하위 5% 매장</h3><div id="trB"></div></div><div class="card"><h3 class="tlh" id="tcT">클레임 발생률 상위 5% 매장</h3><div id="tcB"></div></div></div>
 </section>
 
 <style>
@@ -137,7 +139,7 @@ svg .th{stroke:var(--lo);stroke-width:1.2;stroke-dasharray:5 4;opacity:.8}svg .t
 <h2 id="stT">매장별 현황</h2>
 <div class="card">
 <div class="flt">
-<div class="seg" id="fRisk"><button type="button" data-v="1" aria-pressed="true">위험 매장</button><button type="button" data-v="0" aria-pressed="false">전체</button></div>
+<div class="seg" id="fRisk"><button type="button" data-v="0" aria-pressed="true">전체</button><button type="button" data-v="1" aria-pressed="false">위험 매장</button></div>
 <div class="seg" id="fView"><button type="button" data-v="s" aria-pressed="true">매장별</button><button type="button" data-v="c" aria-pressed="false">셀별</button></div>
 <select id="fCell" aria-label="셀"><option value="">전체 셀</option></select>
 <input id="fQ" type="search" placeholder="매장명, 점장, 매장코드" aria-label="매장 검색">
@@ -191,7 +193,7 @@ svg .th{stroke:var(--lo);stroke-width:1.2;stroke-dasharray:5 4;opacity:.8}svg .t
 <div class="act"><button type="button" id="upX">닫기</button><button type="button" class="ok" id="upOk" disabled>적용</button></div>
 </div></div>
 
-<script src="data.js"></script>
+<script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 {
 const DATA=window.DASH_DATA;
@@ -280,6 +282,18 @@ function renderKpis(){
     :`<div><span>평균 월 평점</span><b>–</b><em>평점 없음</em></div><div><span>4.40 미만 매장</span><b>–</b><em>평점 없음</em></div>`;
   $('#kC').innerHTML=`<div><span>클레임</span><b>${a.c}<small>건</small></b>${lines(a.c,x=>x.c,x=>x.c,0,false,'건',false)}</div><div><span>3건 이상 매장</span><b>${a.x}<small>곳</small></b>${lines(a.x,x=>x.x,x=>x.x,0,false,'곳',false)}</div>`;
   renderDonut(s,a);
+  /* 상위·하위: 5곳 + 5등과 동점, 합쳐서 10곳 넘으면 5등 값 전까지만 */
+  const pick=(list,val,better)=>{list=list.slice().sort((x,y)=>better(val(x),val(y))?-1:better(val(y),val(x))?1:order(x.st,y.st));if(list.length<=5)return list;
+    const v5=val(list[4]);let n=5;while(n<list.length&&val(list[n])===v5)n++;if(n<=10)return list.slice(0,n);const r=list.filter(x=>better(val(x),v5));r.tie=n;return r};
+  const rank=(list,val)=>{let prev=null,rk=0;return list.map((x,i)=>{const v=val(x);if(v!==prev){rk=i+1;prev=v}return rk})};
+  const rs=rowsOf(s),pill=`<span class="pt">${pillTxt(s)}</span>`;
+  $('#tcT').innerHTML=`클레임 발생률 상위 5% 매장${pill}`;$('#trT').innerHTML=`고객 평점 하위 5% 매장${pill}`;
+  const tbl=(list,val,head,fmt,cls)=>{if(!list.length)return `<div class="tle">${list.tie?`동점 매장이 ${list.tie}곳이 넘어 표시하지 않았어요`:'해당 매장 없음'}</div>`;const rk=rank(list,val);
+    return `<table class="tlt"><thead><tr><th>순위</th><th>셀</th><th>매장명</th><th class="n">${head[0]}</th><th class="n">${head[1]}</th></tr></thead><tbody>${list.map((x,i)=>`<tr><td class="rk">${rk[i]}</td><td>${esc(x.st.cell)}</td><td>${esc(x.st.name)}</td>${fmt(x)}</tr>`).join('')}</tbody></table>`};
+  const cl=pick(rs.filter(x=>x.c>0),x=>x.c,(p,q)=>p>q);
+  $('#tcB').innerHTML=tbl(cl,x=>x.c,['클레임','평점'],x=>`<td class="n hl">${x.c}건</td><td class="n${isLo(x)?' bad':''}">${x.r==null?'–':x.r.toFixed(2)}</td>`);
+  const rv=x=>Math.round(x.r*100)/100,lo=pick(rs.filter(x=>x.r!=null),rv,(p,q)=>p<q);
+  $('#trB').innerHTML=a.hasR?tbl(lo,rv,['평점','클레임'],x=>`<td class="n hl${isLo(x)?' bad':''}">${x.r.toFixed(2)}</td><td class="n">${x.c}건</td>`):'<div class="tle">평점 없음</div>';
 }
 const TCOL={8:'--c1',9:'--c2',3:'--c3',6:'--c4',2:'--c5',5:'--c6',0:'--c7',4:'--c8'};
 function drawDonut(svgSel,listSel,parts,T,empty){
@@ -736,12 +750,17 @@ $('#upOk').addEventListener('click',()=>{
   DATA.snaps.sort((a,b)=>a.y-b.y||a.m-b.m||a.w-b.w);DATA.updated=new Date().toISOString();
   const mon=new Set([...PLAN.plan.values()].map(p=>p.y*100+p.m)).size;
   DIRTY=true;rebuild();auto=true;renderAll();closeOv();
-  say(`${mon}개월 적용했어요 · 'data.js 받기'로 받아 GitHub에 올려주세요`);$('#djBtn').classList.add('hot');
+  say(`${mon}개월 적용했어요 · 'data.js 복사'를 눌러 GitHub에 붙여넣어 주세요`);$('#cpBtn').classList.add('hot');
 });
-$('#djBtn').addEventListener('click',()=>{
-  const out={updated:DATA.updated||null,stores:DATA.stores.map(s=>({...s,mgr:''})),snaps:DATA.snaps.map(({up,...s})=>s)};
-  saveFile('data.js',`/* 애슐리 고객생소리 데이터 · ${new Date().toLocaleString('ko-KR')} · 파일 이름을 data.js 그대로 GitHub에 올려주세요 */\nwindow.DASH_DATA=${JSON.stringify(out)};\n`,'text/javascript');
-  DIRTY=false;$('#djBtn').classList.remove('hot');say('data.js를 받았어요');
+const dataText=()=>{const out={updated:DATA.updated||null,stores:DATA.stores.map(s=>({...s,mgr:''})),snaps:DATA.snaps.map(({up,...s})=>s)};return `/* 애슐리 고객생소리 데이터 · ${new Date().toLocaleString('ko-KR')} */\nwindow.DASH_DATA=${JSON.stringify(out)};\n`};
+const ghEdit=()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/i);if(!m)return '';const seg=location.pathname.split('/').filter(Boolean),repo=seg.length&&!/\.html?$/i.test(seg[0])?seg[0]:`${m[1]}.github.io`;return `https://github.com/${m[1]}/${repo}/edit/main/data.js`};
+$('#djBtn').addEventListener('click',()=>{saveFile('data.js',dataText(),'text/javascript');DIRTY=false;for(const b of [$('#djBtn'),$('#cpBtn')])b.classList.remove('hot');say('data.js를 받았어요')});
+$('#cpBtn').addEventListener('click',async()=>{
+  const t=dataText(),url=ghEdit(),win=url?window.open('about:blank','_blank'):null;let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+  if(!ok){if(win)win.close();say('복사하지 못했어요 · data.js 받기를 써 주세요');return}
+  DIRTY=false;for(const b of [$('#djBtn'),$('#cpBtn')])b.classList.remove('hot');
+  if(win){win.opener=null;win.location.href=url;say('복사했어요 · 열린 GitHub 창에서 전체 선택 후 붙여넣고 Commit changes')}else say('복사했어요 · GitHub에서 data.js 편집 화면에 붙여넣어 주세요');
 });
 addEventListener('beforeunload',e=>{if(DIRTY){e.preventDefault();e.returnValue=''}});
 
@@ -753,7 +772,7 @@ function renderAll(){
 }
 rebuild();renderAll();
 const ro=new ResizeObserver(()=>{drawCellChart();drawMonthCharts()});ro.observe($('#cc'));ro.observe($('#mcC'));
-if(EDIT)for(const el of [$('#upBtn'),$('#djBtn'),$('.xl')])el.hidden=false;
+if(EDIT)for(const el of [$('#upBtn'),$('#cpBtn'),$('#djBtn'),$('.xl')])el.hidden=false;
 }
 </script>
 </body>
