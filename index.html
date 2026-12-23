@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>애슐리 고객생소리 추적관리</title>
+<title>자연별곡 고객생소리 추적관리</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--blue);o
 .xs{font-size:14px;color:#d6e0f5}
 </style>
 <header class="hd"><div class="wrap">
-<div><h1>애슐리 고객생소리 추적관리</h1><p id="upd"></p></div>
+<div><h1>자연별곡 고객생소리 추적관리</h1><p id="upd"></p></div>
 <div class="hb"><span class="xs" aria-live="polite"></span><button type="button" class="up" id="upBtn" hidden>엑셀 올리기</button><button type="button" class="up" id="cpBtn" hidden>data.js 복사</button><button type="button" class="up" id="djBtn" hidden>data.js 받기</button><button type="button" class="xl" hidden>엑셀 다운로드</button></div>
 </div></header>
 
@@ -193,10 +193,10 @@ svg .th{stroke:var(--lo);stroke-width:1.2;stroke-dasharray:5 4;opacity:.8}svg .t
 <div class="act"><button type="button" id="upX">닫기</button><button type="button" class="ok" id="upOk" disabled>적용</button></div>
 </div></div>
 
-<script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>')</script>
+<script>document.write('<script src="../data.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 {
-const DATA=window.DASH_DATA;
+const BRANDS={ashley:{title:'애슐리',code:/^AL\d{3,4}$/i,name:/^애슐리\s*퀸즈\s*|^애슐리\s*|^퀸즈\s*/i,ok:b=>b.includes('애슐리')&&!b.includes('델리'),path:''},loun:{title:'로운',code:/^RU\d{3,4}$/i,name:/^로운\s*/i,ok:b=>b.includes('로운'),path:'loun/'},jayeon:{title:'자연별곡',code:/^JB\d{3,4}$/i,name:/^자연별곡\s*/i,ok:b=>b.includes('자연별곡'),path:'jayeon/'},pizzamall:{title:'피자몰 뷔페',code:/^PM\d{3,4}$/i,name:/^피자몰\s*/i,ok:b=>b.includes('피자몰')&&!/V2|전문/i.test(b),path:'pizzamall/'},pizzamallv2:{title:'피자몰V2',code:/^PT\d{3,4}$/i,name:/^피자몰\s*V2\s*/i,ok:b=>/V2|전문/i.test(b),path:'pizzamallv2/'},rimini:{title:'리미니',code:/^RI\d{3,4}$/i,name:/^리미니\s*/i,ok:b=>b.includes('리미니'),path:'rimini/'}};const BRAND='jayeon';const DATA_ALL=window.DASH_ALL||{ashley:window.DASH_DATA};let DATA=DATA_ALL[BRAND];
 if(!DATA||!Array.isArray(DATA.stores)||!Array.isArray(DATA.snaps)||!DATA.snaps.length){document.body.insertAdjacentHTML('afterbegin','<p style="margin:40px auto;max-width:640px;padding:16px 18px;border-radius:12px;background:#fde2e4;color:#b42318;font-size:16px">data.js를 불러오지 못했어요. index.html과 같은 폴더에 data.js가 있는지 확인해 주세요.</p>');throw new Error('data.js')}
 const EDIT=new URLSearchParams(location.search).has('edit')||location.hash==='#edit';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -481,7 +481,7 @@ const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('scri
 const loadXL=()=>xlP||(xlP=(async()=>{if(window.ExcelJS)return window.ExcelJS;for(const u of XL_SRC){try{await loadScript(u);if(window.ExcelJS)return window.ExcelJS}catch(e){}}xlP=null;throw new Error('load')})());
 const colL=n=>{let s='';while(n>0){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s};
 async function buildXlsx(X){
-  const wb=new X.Workbook();wb.creator='애슐리 고객생소리';wb.calcProperties.fullCalcOnLoad=true;
+  const wb=new X.Workbook();wb.creator='자연별곡 고객생소리';wb.calcProperties.fullCalcOnLoad=true;
   const ST=[...STORES.values()].sort(order),years=[...new Set(SNAPS.map(s=>s.y))];
   const head=row=>{row.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF284B8C'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}});row.height=24};
   const foot=(row,rate)=>{row.eachCell({includeEmpty:true},c=>{c.font={bold:true};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE9EFFA'}};c.border={top:{style:'thin',color:{argb:'FF284B8C'}}};if(rate)c.numFmt='0.00'})};
@@ -537,7 +537,7 @@ const say=t=>{for(const el of $$('.xs'))el.textContent=t};
 function saveFile(name,data,type){const blob=data instanceof Blob?data:new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 async function doExcel(){
   for(const b of $$('.hb button'))b.disabled=true;say('만드는 중…');
-  try{const X=await loadXL(),buf=await buildXlsx(X),ys=[...new Set(SNAPS.map(s=>s.y))];saveFile(`애슐리_고객생소리_누적_${ys[0]}${ys.length>1?'-'+ys[ys.length-1]:''}.xlsx`,buf,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');say('엑셀을 받았어요')}
+  try{const X=await loadXL(),buf=await buildXlsx(X),ys=[...new Set(SNAPS.map(s=>s.y))];saveFile(`자연별곡_고객생소리_누적_${ys[0]}${ys.length>1?'-'+ys[ys.length-1]:''}.xlsx`,buf,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');say('엑셀을 받았어요')}
   catch(e){say(e&&e.message==='load'?'엑셀 도구를 불러오지 못했어요':'엑셀을 만들지 못했어요')}
   finally{for(const b of $$('.hb button'))b.disabled=false}
 }
@@ -551,7 +551,8 @@ const KEYS=[['no',['NO','No','번호']],['cell',['영업셀','셀']],['code',['�
 const TKEYS=[['이물질'],['변질'],['음식'],['불친절'],['해충'],['위생'],['오퍼레이션'],['안전사고'],['오결제'],['24시미답변','24시'],['휴무일미기재','휴무일'],['장염'],['주차']];
 const sid=(y,m,w)=>`${y}-${String(m).padStart(2,'0')}-W${w}`;
 const Z=()=>[null,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-const cleanName=s=>String(s||'').replace(/^애슐리\s*퀸즈\s*|^애슐리\s*|^퀸즈\s*/,'').trim();
+let CODE_RE=BRANDS[BRAND].code,NAME_RE=BRANDS[BRAND].name,BRAND_OK=BRANDS[BRAND].ok;
+const cleanName=s=>String(s||'').replace(NAME_RE,'').trim();
 const claimIdx=b=>b.includes('이물')?0:b.includes('변질')?1:b.includes('음식')?2:(b.includes('불친절')||b.includes('오안내'))?3:b.includes('해충')?4:b.includes('위생')?5:b.includes('오퍼')?6:b.includes('안전')?7:b.includes('결제')?8:(b.includes('24시')||b.includes('미답변'))?9:b.includes('휴무')?10:-1;
 function cDate(c){let v=c&&c.value;if(v&&typeof v==='object'&&!(v instanceof Date)&&'result' in v)v=v.result;if(v instanceof Date)return isNaN(v)?null:v;if(typeof v==='number'&&v>20000&&v<80000)return new Date(Math.round((v-25569)*864e5));{const q=String(v??'').trim().match(/^(20\d{2})(\d{2})(\d{2})/);if(q&&+q[2]>=1&&+q[2]<=12&&+q[3]>=1&&+q[3]<=31)return new Date(Date.UTC(+q[1],+q[2]-1,+q[3]))}const x=String(v??'').match(/(20\d{2})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})/);return x?new Date(Date.UTC(+x[1],+x[2]-1,+x[3])):null}
 function weekOf(y,m,d){const e1=firstWeekEnd(y,m);return d<=e1?1:2+Math.floor((d-e1-1)/7)}
@@ -564,7 +565,7 @@ function parseWs(ws){
   let hr=0,codeCol=0;
   for(let r=1;r<=Math.min(25,ws.rowCount)&&!hr;r++)for(let c=1;c<=Math.min(80,ws.columnCount);c++)if(norm(cText(ws.getCell(r,c)))==='매장코드'){hr=r;codeCol=c;break}
   if(!hr)return null;
-  let hEnd=hr;while(hEnd<hr+3&&hEnd<ws.rowCount&&!/^AL\d{3,4}$/i.test(cText(ws.getCell(hEnd+1,codeCol))))hEnd++;
+  let hEnd=hr;while(hEnd<hr+3&&hEnd<ws.rowCount&&!CODE_RE.test(cText(ws.getCell(hEnd+1,codeCol))))hEnd++;
   const rows=[];for(let r=Math.max(1,hr-1);r<=hEnd;r++)rows.push(r);
   const find=(cands,exact)=>{for(const r of rows)for(let c=1;c<=Math.min(80,ws.columnCount);c++){const t=norm(cText(ws.getCell(r,c)));if(!t)continue;for(const k of cands)if(exact?t===k:t.includes(k))return {c,r}}return null};
   const col={};let maxR=hr;
@@ -575,7 +576,7 @@ function parseWs(ws){
   for(let r=1;r<=Math.min(6,ws.rowCount)&&!m;r++)for(let c=1;c<=Math.min(40,ws.columnCount);c++){const t=cText(ws.getCell(r,c)),x=t.match(/(?:(20\d{2})\s*년\s*)?(\d{1,2})\s*월\s*(\d)\s*주\s*차/);if(x){y=x[1]?+x[1]:0;m=+x[2];w=+x[3];break}}
   const out={},stores={};
   for(let r=maxR+1;r<=ws.rowCount;r++){
-    const code=cText(ws.getCell(r,col.code)).toUpperCase();if(!/^AL\d{3,4}$/.test(code))continue;
+    const code=cText(ws.getCell(r,col.code)).toUpperCase();if(!CODE_RE.test(code))continue;
     const t=tcol.map(c=>c?Math.max(0,Math.round(cNum(ws.getCell(r,c))||0)):0);
     const rt=col.r?cNum(ws.getCell(r,col.r)):null,cc=col.c?cNum(ws.getCell(r,col.c)):null;
     out[code]=[rt==null||rt<1||rt>5?null:Math.round(rt*100)/100,cc==null?sum(t.slice(0,11)):Math.round(cc),...t];
@@ -588,7 +589,7 @@ function parseRaw(ws,h){
   const C={m:colOf(h,'월'),w:colOf(h,'주차'),g:colOf(h,'구분'),k:colOf(h,'매장코드'),b:colOf(h,'대분류'),d:colOf(h,'작성일','접수일','등록일','일자'),cell:colOf(h,'셀','영업셀'),name:colOf(h,'매장명')};
   const recs=[],unk={};let skipped=0,moved=0;
   for(let r=h.r+1;r<=ws.rowCount;r++){
-    const k=cText(ws.getCell(r,C.k)).toUpperCase();if(!/^AL\d{3,4}$/.test(k))continue;
+    const k=cText(ws.getCell(r,C.k)).toUpperCase();if(!CODE_RE.test(k))continue;
     const g=norm(cText(ws.getCell(r,C.g)));if(g!=='클레임'&&g!=='제외')continue;
     const b=norm(cText(ws.getCell(r,C.b))),dt=C.d?cDate(ws.getCell(r,C.d)):null;
     const mt=C.m?cText(ws.getCell(r,C.m)):'',cm=+((mt.match(/(\d{1,2})\s*월/)||mt.match(/^(?:20\d{2}\s*[-.\/]\s*)?(\d{1,2})$/)||[])[1]||0);
@@ -610,11 +611,11 @@ function parseRatings(ws,h){
   const mcols=[];for(const x of h.cells){let q=x.t.match(/^(?:(\d{2,4})년)?(\d{1,2})월(?:월?평점|평균평점)?$/);if(q){const m=+q[2];if(m>=1&&m<=12)mcols.push({c:x.c,y:q[1]?(+q[1]<100?2000+ +q[1]:+q[1]):0,m})}else if((q=x.t.match(/^(20\d{2}|\d{2})[-.\/](\d{1,2})$/))){const m=+q[2];if(m>=1&&m<=12)mcols.push({c:x.c,y:+q[1]<100?2000+ +q[1]:+q[1],m})}}
   if(mcols.length){
     const hint=/평점|별점|rating/i.test(ws.name+' '+h.cells.map(x=>x.t).join(' '));let frac=0,all=0;
-    for(let r=h.r+1;r<=ws.rowCount;r++){const k=cText(ws.getCell(r,kc)).toUpperCase();if(!/^AL\d{3,4}$/.test(k))continue;for(const mc of mcols){const v=cNum(ws.getCell(r,mc.c));if(v==null)continue;all++;if(Math.abs(v-Math.round(v))>1e-9)frac++;if(v>=1&&v<=5)out.push({y:mc.y,m:mc.m,k,r:Math.round(v*100)/100})}}
+    for(let r=h.r+1;r<=ws.rowCount;r++){const k=cText(ws.getCell(r,kc)).toUpperCase();if(!CODE_RE.test(k))continue;for(const mc of mcols){const v=cNum(ws.getCell(r,mc.c));if(v==null)continue;all++;if(Math.abs(v-Math.round(v))>1e-9)frac++;if(v>=1&&v<=5)out.push({y:mc.y,m:mc.m,k,r:Math.round(v*100)/100})}}
     if(!hint&&(!all||frac/all<.5))return null;
   }else{
     const mc=colOf(h,'월'),rc=colOf(h,'월평점','평점','평균평점','월평균평점','별점'),yc=colOf(h,'연도','년도','년');if(!mc||!rc)return null;
-    for(let r=h.r+1;r<=ws.rowCount;r++){const k=cText(ws.getCell(r,kc)).toUpperCase();if(!/^AL\d{3,4}$/.test(k))continue;const v=cNum(ws.getCell(r,rc));if(v==null||v<1||v>5)continue;
+    for(let r=h.r+1;r<=ws.rowCount;r++){const k=cText(ws.getCell(r,kc)).toUpperCase();if(!CODE_RE.test(k))continue;const v=cNum(ws.getCell(r,rc));if(v==null||v<1||v>5)continue;
       const dt=cDate(ws.getCell(r,mc));let m=dt?dt.getUTCMonth()+1:+((cText(ws.getCell(r,mc)).match(/(\d{1,2})\s*월?$/)||[])[1]||0),y=dt?dt.getUTCFullYear():yc?+((cText(ws.getCell(r,yc)).match(/\d{2,4}/)||[])[0]||0):0;if(y&&y<100)y+=2000;
       if(m>=1&&m<=12)out.push({y,m,k,r:Math.round(v*100)/100})}
   }
@@ -624,7 +625,7 @@ function parseRatings(ws,h){
 function parseLong(ws,h){
   const C={ym:colOf(h,'연월'),w:colOf(h,'주차'),k:colOf(h,'매장코드'),r:colOf(h,'월평점','평점'),c:colOf(h,'클레임수','클레임')},tc=LBL.map(l=>colOf(h,norm(l))),out=new Map();
   for(let r=h.r+1;r<=ws.rowCount;r++){
-    const k=cText(ws.getCell(r,C.k)).toUpperCase();if(!/^AL\d{3,4}$/.test(k))continue;
+    const k=cText(ws.getCell(r,C.k)).toUpperCase();if(!CODE_RE.test(k))continue;
     const ym=cText(ws.getCell(r,C.ym)).match(/(20\d{2})\D+(\d{1,2})/),w=+((cText(ws.getCell(r,C.w)).match(/\d/)||[])[0]||0);if(!ym||!(w>=1&&w<=6))continue;
     const y=+ym[1],m=+ym[2],id=sid(y,m,w);if(!out.has(id))out.set(id,{y,m,w,rows:{}});
     const t=tc.map(c=>c?Math.max(0,Math.round(cNum(ws.getCell(r,c))||0)):0),rt=C.r?cNum(ws.getCell(r,C.r)):null,cc=C.c?cNum(ws.getCell(r,C.c)):null;
@@ -634,22 +635,22 @@ function parseLong(ws,h){
 }
 /* 리뷰 원본 (한 줄 = 리뷰 한 건) · 월·주차는 작성일 기준 */
 function parseReviews(ws,h){
-  const C={k:colOf(h,'매장코드'),n:colOf(h,'매장명','점포명'),d:colOf(h,'작성일','리뷰작성일','작성일자','작성일시','등록일','등록일시'),r:colOf(h,'평점','별점','점수','리뷰평점'),v:colOf(h,'불만유형','불만내용','불만분류','불만항목','불만카테고리','불만'),b:colOf(h,'브랜드')};
+  const C={k:colOf(h,'매장코드'),n:colOf(h,'매장명','점포명'),d:colOf(h,'작성일','리뷰작성일','작성일자','작성일시','등록일','등록일시'),r:colOf(h,'평점','별점','점수','리뷰평점'),v:colOf(h,'불만유형','불만내용','불만분류','불만항목','불만카테고리','불만'),b:colOf(h,'브랜드'),cell:colOf(h,'셀','영업셀')};
   const SAT=[['맛',colOf(h,'맛만족도'),/아쉬/],['서비스',colOf(h,'서비스만족도'),/불친절/],['청결',colOf(h,'청결만족도'),/지저분|더러/],['가격',colOf(h,'가격만족도'),/비싸/]].filter(x=>x[1]);
   if(!C.d||!(C.r||C.v||SAT.length)||!(C.k||C.n))return null;
   const IX=new Map();for(const s of STORES.values())IX.set(norm(cleanName(s.name)),s.k);
   const recs=[],un={};let nodate=0;
   for(let r=h.r+1;r<=ws.rowCount;r++){
-    if(C.b){const b=cText(ws.getCell(r,C.b));if(b&&(!b.includes('애슐리')||b.includes('델리')))continue}
+    if(C.b){const b=cText(ws.getCell(r,C.b));if(b&&!BRAND_OK(b))continue}
     let k=C.k?cText(ws.getCell(r,C.k)).toUpperCase():'';
-    if(!/^AL\d{3,4}$/.test(k)){if(C.k&&k)continue;const nm=C.n?cText(ws.getCell(r,C.n)):'';if(!nm)continue;k=IX.get(norm(cleanName(nm)))||'';if(!k){un[nm]=(un[nm]||0)+1;continue}}
+    if(!CODE_RE.test(k)){if(C.k&&k)continue;const nm=C.n?cText(ws.getCell(r,C.n)):'';if(!nm)continue;k=IX.get(norm(cleanName(nm)))||'';if(!k){un[nm]=(un[nm]||0)+1;continue}}
     const dt=cDate(ws.getCell(r,C.d));if(!dt){nodate++;continue}
     const y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,w=weekOf(y,m,dt.getUTCDate());
     const v0=C.r?cNum(ws.getCell(r,C.r)):null,rt=v0!=null&&v0>=1&&v0<=5?v0:null;
     let vc=C.v?cText(ws.getCell(r,C.v)):'';if(/^(-|없음|해당\s*없음|n\/?a)$/i.test(vc))vc='';
     const vs=vc?[vc]:[];for(const [n,c,re] of SAT)if(re.test(cText(ws.getCell(r,c))))vs.push(n);
     if(rt==null&&!vs.length&&!SAT.length)continue;
-    recs.push({y,m,w,k,r:rt,v:vs});
+    recs.push({y,m,w,k,r:rt,v:vs,cell:C.cell?cText(ws.getCell(r,C.cell)):'',name:C.n?cleanName(cText(ws.getCell(r,C.n))):''});
   }
   return recs.length||nodate||Object.keys(un).length?{kind:'rev',recs,un,nodate}:null;
 }
@@ -674,7 +675,7 @@ function fillSel(){
 function buildPlan(){
   const plan=new Map(),stores={},warn=[],info=[],cnt={raw:0,sig:0,rate:0,long:0,rev:0};
   const get=(y,m,w)=>{const id=sid(y,m,w);let p=plan.get(id);if(!p){const s=byId(id);let rows={};if(s)rows=JSON.parse(JSON.stringify(s.rows));else{const pr=[...plan.values(),...SNAPS].filter(x=>x.y===y&&x.m===m&&x.w<w).sort((a,b)=>b.w-a.w)[0];if(pr)for(const [k,v] of Object.entries(pr.rows))rows[k]=[null,...v.slice(1)]}p={id,y,m,w,rows,voc:s&&s.voc||null,ex:!!s};plan.set(id,p)}return p};
-  const addStore=(k,cell,name)=>{if(!STORES.has(k)&&!stores[k]&&(cell||name))stores[k]=[cell||'-',name||k]};
+  const fix={},addStore=(k,cell,name)=>{const o=STORES.get(k);if(!o){if(!stores[k]&&(cell||name))stores[k]=[cell||'-',name||k];else if(stores[k]&&stores[k][0]==='-'&&cell)stores[k][0]=cell}else if(cell&&(!o.cell||o.cell==='-')&&!fix[k])fix[k]=cell};
   const unk={};let skipped=0,moved=0;const groups=new Map();
   for(const it of ITEMS.filter(i=>i.kind==='raw')){cnt.raw++;skipped+=it.skipped;moved+=it.moved||0;for(const [b,n] of Object.entries(it.unk))unk[b]=(unk[b]||0)+n;
     for(const r of it.recs){const y=r.y||yearFor(r.m),key=y*100+r.m;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);addStore(r.k,r.cell,r.name)}}
@@ -692,11 +693,11 @@ function buildPlan(){
     const p=get(y,m,wk.length?Math.max(...wk):weeksIn(y,m));for(const r of list){const row=p.rows[r.k]||(p.rows[r.k]=Z());row[0]=r.r}}
   const rg2=new Map(),un={};let nodate=0,nrev=0;
   for(const it of ITEMS.filter(i=>i.kind==='rev')){cnt.rev++;nodate+=it.nodate;for(const [n,c] of Object.entries(it.un))un[n]=(un[n]||0)+c;
-    for(const r of it.recs){const key=r.y*100+r.m;if(!rg2.has(key))rg2.set(key,[]);rg2.get(key).push(r);nrev++}}
+    for(const r of it.recs){const key=r.y*100+r.m;if(!rg2.has(key))rg2.set(key,[]);rg2.get(key).push(r);nrev++;addStore(r.k,r.cell,r.name)}}
   for(const [key,recs] of rg2){const y=Math.floor(key/100),m=key%100,wk=[...[...plan.values()].filter(p=>p.y===y&&p.m===m).map(p=>p.w),...SNAPS.filter(s=>s.y===y&&s.m===m).map(s=>s.w),...recs.map(r=>r.w)],maxW=Math.max(...wk);
     for(let W=1;W<=maxW;W++){const p=get(y,m,W),acc={},voc={};
       for(const r of recs){if(r.w>W)continue;if(r.r!=null)(acc[r.k]||(acc[r.k]=[])).push(r.r);for(const v of r.v)voc[v]=(voc[v]||0)+1}
-      if(recs.some(r=>r.r!=null)){for(const row of Object.values(p.rows))row[0]=null;for(const [k,a] of Object.entries(acc)){const row=p.rows[k]||(p.rows[k]=Z());row[0]=Math.round(mean(a)*100)/100}}
+      if(recs.some(r=>r.r!=null)){for(const [k,a] of Object.entries(acc)){const row=p.rows[k]||(p.rows[k]=Z());row[0]=Math.round(mean(a)*100)/100}}
       if(Object.keys(voc).length)p.voc=voc}}
   if(nrev)info.push(`리뷰 ${nrev.toLocaleString('ko-KR')}건을 작성일 기준으로 월·주차를 나눴어요`);
   if(nodate)warn.push(`작성일이 없는 리뷰 ${nodate}건은 뺐어요`);
@@ -704,55 +705,63 @@ function buildPlan(){
   if(moved)info.push(`주차 칸이 비어 작성일로 주차를 정한 클레임 ${moved}건`);
   if(skipped)warn.push(`월·주차를 알 수 없는 클레임 ${skipped}건은 뺐어요`);
   const uk=Object.entries(unk);if(uk.length)warn.push(`분류에 없는 대분류 ${sum(uk.map(x=>x[1]))}건(${uk.slice(0,4).map(([b,n])=>esc(b)+' '+n).join(', ')})은 클레임 수에만 넣었어요`);
-  return {plan,stores,warn,info,cnt};
+  return {plan,stores,fix,warn,info,cnt};
 }
 const wkTxt=ws=>{const a=[...new Set(ws)].sort((x,y)=>x-y);return a.length>1&&a[a.length-1]-a[0]===a.length-1?`${a[0]}~${a[a.length-1]}주차`:a.map(w=>w+'주차').join(', ')};
 const badTxt=()=>BAD.length?`<div class="er">읽지 못한 파일: ${BAD.map(esc).join(', ')} (.xlsx로 저장된 파일인지 확인해 주세요)</div>`:'';
-function showPlan(){
-  $('#upMW').hidden=ITEMS.filter(i=>i.kind==='sig'&&!(i.m&&i.w)).length!==1;
-  PLAN=ITEMS.length?buildPlan():null;
-  if(!PLAN||!PLAN.plan.size){pv.innerHTML=`<span class="er">읽을 수 있는 시트가 없어요</span>${PLAN?PLAN.warn.map(w=>`<div class="er">${w}</div>`).join(''):''}${badTxt()}`;$('#upOk').disabled=true;return}
-  const by=new Map();for(const p of PLAN.plan.values()){const key=p.y*100+p.m;if(!by.has(key))by.set(key,[]);by.get(key).push(p)}
-  const trs=[...by.entries()].sort((a,b)=>a[0]-b[0]).map(([key,ps])=>{ps.sort((a,b)=>a.w-b.w);const last=ps[ps.length-1],rv=Object.values(last.rows),c=sum(rv.map(v=>v[1])),rr=rv.map(v=>v[0]).filter(v=>v!=null);
-    return `<tr><td>${Math.floor(key/100)}년 ${key%100}월</td><td>${wkTxt(ps.map(p=>p.w))}</td><td class="n">${c.toLocaleString('ko-KR')}건</td><td class="n">${rr.length?mean(rr).toFixed(2):'–'}</td><td>${ps.some(p=>p.ex)?'<span class="er">덮어씀</span>':'새로'}</td></tr>`}).join('');
-  const k=PLAN.cnt,kinds=[k.raw&&`클레임 원본 ${k.raw}`,k.sig&&`신호등 ${k.sig}`,k.rate&&`평점 ${k.rate}`,k.long&&`누적 기록 ${k.long}`,k.rev&&`리뷰 원본 ${k.rev}`].filter(Boolean).join(' · ');
-  pv.innerHTML=`<div>${kinds}개 시트</div><table class="pvt"><thead><tr><th>기간</th><th>주차</th><th class="n">클레임</th><th class="n">평점</th><th></th></tr></thead><tbody>${trs}</tbody></table>${PLAN.info.map(t=>`<div class="mu" style="margin-top:6px">${t}</div>`).join('')}${PLAN.warn.map(w=>`<div class="er">${w}</div>`).join('')}${badTxt()}`;
+const setBrand=b=>{const c=BRANDS[b];CODE_RE=c.code;NAME_RE=c.name;BRAND_OK=c.ok;DATA=DATA_ALL[b]||(DATA_ALL[b]={updated:null,stores:[],snaps:[]});
+  STORES=new Map(DATA.stores.map(x=>[x.k,{...x}]));SNAPS=DATA.snaps.filter(validDoc).map(d=>({...d,id:sid(d.y,d.m,d.w)})).sort((p,q)=>p.y-q.y||p.m-q.m||p.w-q.w)};
+let WBS=[],BADF=[],PLANS={},NOPER=0;
+function runPlans(){PLANS={};NOPER=0;
+  for(const b of Object.keys(BRANDS)){setBrand(b);ITEMS=[];
+    for(const {name,wb} of WBS)for(const ws of wb.worksheets){if(ws.state&&ws.state!=='visible')continue;const it=classify(ws);if(it&&it.kind!=='skip'){it.src=`${name} · ${ws.name}`;ITEMS.push(it)}}
+    NOPER+=ITEMS.filter(i=>i.kind==='sig'&&!(i.m&&i.w)).length;
+    if(ITEMS.length){const p=buildPlan();if(p.plan.size||p.warn.length)PLANS[b]=p}}
+  setBrand(BRAND);
+}
+function showPlans(){
+  BAD=BADF;$('#upMW').hidden=NOPER!==1;const bs=Object.keys(PLANS),ok=bs.filter(b=>PLANS[b].plan.size);
+  const msgs=bs.map(b=>[...PLANS[b].info.map(t=>`<div class="mu" style="margin-top:6px">${BRANDS[b].title} · ${t}</div>`),...PLANS[b].warn.map(w=>`<div class="er">${BRANDS[b].title} · ${w}</div>`)].join('')).join('');
+  if(!ok.length){pv.innerHTML=`<span class="er">읽을 수 있는 시트가 없어요</span>${msgs}${badTxt()}`;$('#upOk').disabled=true;return}
+  let trs='';
+  for(const b of ok){const P=PLANS[b],by=new Map();for(const p of P.plan.values()){const key=p.y*100+p.m;if(!by.has(key))by.set(key,[]);by.get(key).push(p)}
+    trs+=[...by.entries()].sort((x,y)=>x[0]-y[0]).map(([key,ps],i)=>{ps.sort((x,y)=>x.w-y.w);const last=ps[ps.length-1],rv=Object.values(last.rows),c=sum(rv.map(v=>v[1])),rr=rv.map(v=>v[0]).filter(v=>v!=null);
+      return `<tr><td>${i?'':'<b>'+BRANDS[b].title+'</b>'}</td><td>${Math.floor(key/100)}년 ${key%100}월</td><td>${wkTxt(ps.map(p=>p.w))}</td><td class="n">${c.toLocaleString('ko-KR')}건</td><td class="n">${rr.length?mean(rr).toFixed(2):'–'}</td><td>${ps.some(p=>p.ex)?'<span class="er">덮어씀</span>':'새로'}</td></tr>`}).join('')}
+  pv.innerHTML=`<div>${ok.map(b=>BRANDS[b].title).join(' · ')}</div><table class="pvt"><thead><tr><th>브랜드</th><th>기간</th><th>주차</th><th class="n">클레임</th><th class="n">평점</th><th></th></tr></thead><tbody>${trs}</tbody></table>${msgs}${badTxt()}`;
   $('#upOk').disabled=false;
 }
 $('#upF').addEventListener('change',async e=>{
-  const fs=[...(e.target.files||[])];ITEMS=[];BAD=[];PLAN=null;$('#upOk').disabled=true;if(!fs.length){pv.textContent=HINT;return}
+  const fs=[...(e.target.files||[])];WBS=[];BADF=[];PLANS={};$('#upOk').disabled=true;if(!fs.length){pv.textContent=HINT;return}
   pv.textContent='읽는 중…';
   try{
     const X=await loadXL();
-    for(const f of fs){
-      let wb;try{wb=new X.Workbook();await wb.xlsx.load(await f.arrayBuffer())}catch(err){BAD.push(f.name);continue}
-      let got=false;
-      for(const ws of wb.worksheets){if(ws.state&&ws.state!=='visible')continue;const it=classify(ws);if(!it)continue;got=true;if(it.kind!=='skip'){it.src=`${f.name} · ${ws.name}`;ITEMS.push(it)}}
-      if(!got)BAD.push(f.name);
-    }
-    showPlan();
-  }catch(err){pv.innerHTML='<span class="er">'+(err&&err.message==='load'?'엑셀 도구를 불러오지 못했어요':'파일을 읽지 못했어요')+'</span>'}
+    for(const f of fs){let wb;try{wb=new X.Workbook();await wb.xlsx.load(await f.arrayBuffer())}catch(err){BADF.push(f.name);continue}
+      if(wb.worksheets.some(ws=>(!ws.state||ws.state==='visible')&&headerRow(ws)))WBS.push({name:f.name,wb});else BADF.push(f.name)}
+    pv.textContent='브랜드별로 나누는 중…';await new Promise(r=>setTimeout(r,30));
+    runPlans();showPlans();
+  }catch(err){setBrand(BRAND);pv.innerHTML='<span class="er">'+(err&&err.message==='load'?'엑셀 도구를 불러오지 못했어요':'파일을 읽지 못했어요')+'</span>'}
 });
-for(const id of ['#upY','#upM','#upW'])$(id).addEventListener('change',()=>{if(ITEMS.length)showPlan()});
-$('#upBtn').addEventListener('click',()=>{fillSel();ITEMS=[];BAD=[];PLAN=null;$('#upF').value='';$('#upMW').hidden=true;pv.textContent=HINT;$('#upOk').disabled=true;ov.hidden=false;$('#upF').focus()});
+for(const id of ['#upY','#upM','#upW'])$(id).addEventListener('change',()=>{if(WBS.length){runPlans();showPlans()}});
+$('#upBtn').addEventListener('click',()=>{fillSel();WBS=[];BADF=[];PLANS={};$('#upF').value='';$('#upMW').hidden=true;pv.textContent='클레임 취합, 리뷰, 신호등 엑셀을 전 브랜드 통합 파일 그대로 올리면 브랜드별로 나눠서 넣어요';$('#upOk').disabled=true;ov.hidden=false;$('#upF').focus()});
 const closeOv=()=>{ov.hidden=true;$('#upBtn').focus()};
 $('#upX').addEventListener('click',closeOv);
 ov.addEventListener('click',e=>{if(e.target===ov)closeOv()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeOv()});
 let DIRTY=false;
 $('#upOk').addEventListener('click',()=>{
-  if(!PLAN||!PLAN.plan.size)return;
-  const ids=new Set(PLAN.plan.keys());
-  DATA.snaps=DATA.snaps.filter(s=>!ids.has(sid(s.y,s.m,s.w)));
-  for(const p of PLAN.plan.values()){const o={id:p.id,y:p.y,m:p.m,w:p.w,rows:p.rows};if(p.voc)o.voc=p.voc;DATA.snaps.push(o)}
-  let no=900+DATA.stores.filter(s=>s.no>=900).length;
-  for(const [k,[cell,name]] of Object.entries(PLAN.stores))DATA.stores.push({k,cell:String(cell),name:String(name),mgr:'',no:no++,hl:false});
-  DATA.snaps.sort((a,b)=>a.y-b.y||a.m-b.m||a.w-b.w);DATA.updated=new Date().toISOString();
-  const mon=new Set([...PLAN.plan.values()].map(p=>p.y*100+p.m)).size;
-  DIRTY=true;rebuild();auto=true;renderAll();closeOv();
-  say(`${mon}개월 적용했어요 · 'data.js 복사'를 눌러 GitHub에 붙여넣어 주세요`);$('#cpBtn').classList.add('hot');
+  const done=[];
+  for(const [b,P] of Object.entries(PLANS)){if(!P.plan.size)continue;setBrand(b);
+    const ids=new Set(P.plan.keys());DATA.snaps=DATA.snaps.filter(x=>!ids.has(sid(x.y,x.m,x.w)));
+    for(const p of P.plan.values()){const o={id:p.id,y:p.y,m:p.m,w:p.w,rows:p.rows};if(p.voc)o.voc=p.voc;DATA.snaps.push(o)}
+    let no=900+DATA.stores.filter(x=>x.no>=900).length;
+    for(const [k,[cell,name]] of Object.entries(P.stores))DATA.stores.push({k,cell:String(cell),name:String(name),mgr:'',no:no++,hl:false});
+    for(const [k,c] of Object.entries(P.fix||{})){const o=DATA.stores.find(x=>x.k===k);if(o)o.cell=String(c)}
+    DATA.snaps.sort((p,q)=>p.y-q.y||p.m-q.m||p.w-q.w);DATA.updated=new Date().toISOString();done.push(BRANDS[b].title)}
+  if(!done.length)return;
+  setBrand(BRAND);DIRTY=true;rebuild();auto=true;renderAll();closeOv();
+  say(`${done.join('·')} 적용했어요 · 'data.js 복사'를 눌러 GitHub에 붙여넣어 주세요`);$('#cpBtn').classList.add('hot');
 });
-const dataText=()=>{const out={updated:DATA.updated||null,stores:DATA.stores.map(s=>({...s,mgr:''})),snaps:DATA.snaps.map(({up,...s})=>s)};return `/* 애슐리 고객생소리 데이터 · ${new Date().toLocaleString('ko-KR')} */\nwindow.DASH_DATA=${JSON.stringify(out)};\n`};
+const dataText=()=>{const all={};for(const [b,d] of Object.entries(DATA_ALL))all[b]={updated:d.updated||null,stores:d.stores.map(x=>({...x,mgr:''})),snaps:d.snaps.map(({up,...x})=>x)};return `/* 이랜드이츠 고객생소리 데이터 (전 브랜드) · ${new Date().toLocaleString('ko-KR')} */\nwindow.DASH_ALL=${JSON.stringify(all)};\n`};
 const ghEdit=()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/i);if(!m)return '';const seg=location.pathname.split('/').filter(Boolean),repo=seg.length&&!/\.html?$/i.test(seg[0])?seg[0]:`${m[1]}.github.io`;return `https://github.com/${m[1]}/${repo}/edit/main/data.js`};
 $('#djBtn').addEventListener('click',()=>{saveFile('data.js',dataText(),'text/javascript');DIRTY=false;for(const b of [$('#djBtn'),$('#cpBtn')])b.classList.remove('hot');say('data.js를 받았어요')});
 $('#cpBtn').addEventListener('click',async()=>{

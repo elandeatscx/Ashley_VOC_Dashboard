@@ -1,31 +1,36 @@
-# 애슐리 고객생소리 추적관리
+# 이랜드이츠 고객생소리 추적관리 (전 브랜드)
 
-`index.html`(화면)과 `data.js`(데이터) 두 파일로 돌아가는 대시보드예요. 매주 바뀌는 건 `data.js` 하나뿐이에요.
+저장소 하나에 6개 브랜드 대시보드가 들어 있어요. 데이터는 `data.js` 한 파일에 전 브랜드가 함께 들어가요.
 
-## 처음 한 번: GitHub에 올리기
+| 브랜드 | 주소 |
+|---|---|
+| 애슐리 | https://elandeatscx.github.io/VOC_Dashboard/ |
+| 로운 | https://elandeatscx.github.io/VOC_Dashboard/loun/ |
+| 자연별곡 | https://elandeatscx.github.io/VOC_Dashboard/jayeon/ |
+| 피자몰 뷔페 | https://elandeatscx.github.io/VOC_Dashboard/pizzamall/ |
+| 피자몰V2 | https://elandeatscx.github.io/VOC_Dashboard/pizzamallv2/ |
+| 리미니 | https://elandeatscx.github.io/VOC_Dashboard/rimini/ |
 
-1. GitHub에서 새 저장소(New repository)를 만들어요.
-2. 저장소 화면에서 **Add file → Upload files**를 눌러 `index.html`, `data.js`, `README.md`를 끌어다 놓고 **Commit changes**를 눌러요.
-3. **Settings → Pages**에서 Source는 *Deploy from a branch*, Branch는 `main` / `(root)`로 고르고 **Save**를 눌러요.
-4. 1~2분 뒤 Pages 화면 위쪽에 주소가 나와요 (예: `https://아이디.github.io/저장소이름/`). 이 주소를 직원들에게 보내면 돼요.
+## 처음 한 번: 파일 올리기
 
-## 매주 업데이트
+1. VOC_Dashboard 저장소에서 **Add file → Upload files**
+2. 압축을 푼 폴더 안의 내용(`index.html`, `data.js`, `README.md`와 폴더 5개 `loun`, `jayeon`, `pizzamall`, `pizzamallv2`, `rimini`)을 통째로 끌어다 놓고 **Commit changes**
+3. 1~2분 뒤 위 주소들이 열리는지 확인 (Ctrl+F5)
 
-1. 대시보드 주소 끝에 `?edit`를 붙여서 열어요. (예: `https://아이디.github.io/저장소이름/?edit`)
-2. 오른쪽 위 **엑셀 올리기**를 누르고 파일을 골라요. 여러 개를 한 번에 골라도 돼요.
-   - 클레임 취합 원본 (한 달치든 1년치든)
-   - 주차 신호등 시트 (제목에 "12월 3주차"처럼 월·주차가 있는 시트)
-   - 매장별 월 평점 (`매장코드` + `1월`~`12월` 칸, 또는 `매장코드`·`월`·`평점` 칸)
-3. 미리보기에서 월별 클레임 수와 평점을 확인하고 **적용**을 눌러요.
-4. **data.js 받기**를 눌러 새 `data.js`를 받아요.
-5. GitHub 저장소에서 **Add file → Upload files**로 받은 `data.js`를 올리고 **Commit changes**를 눌러요. 파일 이름이 `data.js` 그대로인지 꼭 확인하세요. `data (1).js`처럼 바뀌었으면 이름을 고친 다음 올려요.
-6. 몇 분 안에 모든 사람 화면에 반영돼요.
+## 매주 업데이트 (한 번만 올리면 전 브랜드 반영)
 
-같은 주차나 같은 달을 다시 올리면 새 내용으로 덮어써요. `?edit` 화면은 누구나 열 수 있지만, 실제 사이트는 저장소에 파일을 올릴 수 있는 사람만 바꿀 수 있어요.
+1. 아무 브랜드 주소 끝에 `?edit`를 붙여 열어요. 예: https://elandeatscx.github.io/VOC_Dashboard/?edit
+2. **엑셀 올리기** → 전 브랜드가 섞인 클레임 취합·리뷰 엑셀을 그대로 골라요. 매장코드(AL·RU·JB·PM·PT·RI)로 브랜드를 알아서 나눠요.
+3. 미리보기에서 브랜드별 월·클레임·평점을 확인하고 **적용**
+4. **data.js 복사** → 열린 GitHub 편집 화면에서 Ctrl+A → Ctrl+V → **Commit changes**
+5. 1~2분 뒤 각 브랜드 주소에서 **Ctrl+F5**로 확인
 
 ## 꼭 알아두기
 
-- **GitHub Pages 주소는 인터넷에 공개돼요.** 주소를 아는 사람은 회사 밖에서도 볼 수 있어요. 검색엔진에는 안 뜨게 해 두었어요. 무료 계정에서는 저장소도 공개로 만들어야 Pages를 쓸 수 있어요.
-- **클레임 원본 엑셀은 저장소에 올리지 마세요.** 원본에는 고객이 남긴 내용이 들어 있어요. `data.js`에는 매장별 건수와 평점만 들어가요.
+- **GitHub Pages 주소는 인터넷에 공개돼요.** 주소를 아는 사람은 회사 밖에서도 볼 수 있어요. 검색엔진에는 안 뜨게 해 두었어요.
+- **클레임·리뷰 원본 엑셀은 저장소에 올리지 마세요.** 고객이 쓴 내용과 이메일이 들어 있어요. `data.js`에는 매장별 건수와 평점, 불만 건수만 들어가요.
 - 공개 화면이라 점장 이름은 넣지 않았어요.
-- 엑셀 원본 파일은 `.xlsx`여야 해요. 예전 `.xls` 파일은 엑셀에서 `.xlsx`로 다시 저장한 뒤 올려주세요.
+- `?edit` 화면은 누구나 열 수 있지만, 실제 사이트는 저장소에 올릴 권한이 있는 사람만 바꿀 수 있어요.
+- 같은 주차나 같은 달을 다시 올리면 새 내용으로 덮어써요.
+- 매장코드가 비었거나 '가맹'·'확인불가'인 행은 어느 브랜드에도 들어가지 않아요.
+- 처음 보는 매장코드는 그 파일의 셀·매장명으로 자동 추가돼요.
